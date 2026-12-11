@@ -183,6 +183,15 @@ async function showLineage(findingId=null) {
   }).join('')}<div class="lineage-artifacts">${[...nodes.values()].filter(n=>n.type==='source_artifact').map(n=>`<p><strong>${esc(n.attributes.filename)}</strong><br><code>SHA-256 ${esc(n.attributes.sha256)}</code><br><a href="${esc(n.attributes.source_url)}" target="_blank" rel="noopener">Original source reference ↗</a></p>`).join('')}</div>${missing.length?`<p class="finding-card error">Missing evidence: ${esc(missing.join(', '))}. Trace is incomplete.</p>`:''}`;
 }
 const shardCache = new Map();
+const rawCache = new Map();
+function cachedJSON(cache, key, url) {
+  if(cache.has(key)) { const pending=cache.get(key);cache.delete(key);cache.set(key,pending);return pending; }
+  const pending=fetch(url).then(response=>{if(!response.ok)throw new Error('Evidence file could not be loaded.');return response.json();}).catch(error=>{if(cache.get(key)===pending)cache.delete(key);throw error;});
+  cache.set(key,pending);
+  while(cache.size>8)cache.delete(cache.keys().next().value);
+  return pending;
+}
+let scopeCacheKey='';
 const hashKeys=['tab','program','year','q','rule','severity','mode','pairMeasure','pairInterval','summaryKind','representation','entity','fi'];
 state.findingCategory='';hashKeys.push('findingCategory');
 const categoryNames={integrity_violation:'Integrity violation',semantic_contradiction:'Semantic contradiction',biological_transition:'Biological transition',data_quality_warning:'Data quality warning',informational:'Informational'};
@@ -252,10 +261,14 @@ function updateScope(changes) {
   render();
 }
 function render() {
+  const scopeKey=JSON.stringify([state.program,state.year,state.q,state.mode,state.rule,state.severity,state.findingCategory]);
+  if(scopeKey!==scopeCacheKey) {
   baseRecords=observations.filter(row=>recordMatches(row));
   baseFindings=findings.filter(findingMatches);
   visibleRecords=baseRecords.filter(recordMode);
   visibleFindings=baseFindings.filter(row=>(!state.rule||row.rule_id===state.rule)&&(!state.severity||row.severity===state.severity)&&(!state.findingCategory||row.finding_category===state.findingCategory));
+  scopeCacheKey=scopeKey;
+  }
   $('finding-category').value=state.findingCategory;
   for(const key of ['program','year','rule','severity']) $(key).value=state[key];
   $('search').value=state.q; $('record-mode').value=state.mode; $('measure').value=state.measure;
@@ -611,10 +624,14 @@ async function renderSources() {
 async function loadDetail(entity) {
   const prefix=entity.slice(0,2);
   if(!/^[a-f0-9]{24}$/.test(entity)) throw new Error('This entity has no exported source-evidence record.');
-  if(!shardCache.has(prefix)) shardCache.set(prefix,fetch(`explorer/details/${prefix}.json`).then(response=>{if(!response.ok)throw new Error('Evidence file could not be loaded.');return response.json();}).catch(error=>{shardCache.delete(prefix);throw error;}));
-  const shard=await shardCache.get(prefix);
+  const shard=await cachedJSON(shardCache,prefix,`explorer/details/${prefix}.json`);
   if(!shard[entity]) throw new Error('No source evidence was exported for this entity.');
-  return shard[entity];
+  const detail=shard[entity];
+  if(!detail.raw_reference)return detail;
+  const rawKey=detail.raw_reference;
+  const raw=await cachedJSON(rawCache,rawKey.slice(0,2),`explorer/raw/${rawKey.slice(0,2)}.json`);
+  if(!(rawKey in raw))throw new Error('Original source row could not be loaded.');
+  return {...detail,raw:raw[rawKey]};
 }
 async function openEntity(entity,fi='') {
   const token=++detailToken;state.entity=entity;state.fi=String(fi);syncHash();
@@ -679,7 +696,12 @@ function renderDetail(detail) {
   $('detail-body').innerHTML=`<div class="record-facts">${facts.map(([title,value])=>`<div class="record-fact"><small>${esc(title)}</small>${esc(value)}</div>`).join('')}</div>${photoEvidenceHTML(detail)}<h3>Review findings (${detail.findings.length})</h3>${findingsHTML}${isObservation?historyHTML(row):''}${lineagePanel(detail)}<h3>Source lineage</h3>${sourceBox(row)}<div class="detail-tabs" role="tablist" aria-label="Evidence views"><button data-detail-tab="raw" aria-selected="true" role="tab">Raw source values</button><button data-detail-tab="transforms" aria-selected="false" role="tab">Transformations</button><button data-detail-tab="canonical" aria-selected="false" role="tab">Canonical record</button></div><div data-detail-panel="raw">${rawHTML}</div><div data-detail-panel="transforms" hidden>${transformsHTML}</div><div data-detail-panel="canonical" hidden><pre class="raw-json">${esc(pretty(row))}</pre></div>`;
 }
 async function openSource(index) {
-  await ensureSources();const row=sources.inventory[index];if(!row)return;
+  await ensureSources();let row=sources.inventory[index];if(!row)return;
+  if(row.profile_url&&!row.fields) {
+    const response=await fetch('explorer/'+row.profile_url);
+    if(!response.ok)throw new Error('Column profile could not be loaded.');
+    row={...row,...await response.json()};sources.inventory[index]=row;
+  }
   state.entity='';state.fi='';syncHash();selectedDetail=null;
   $('detail-kicker').textContent='ORIGINAL SCHEMA & MISSINGNESS';$('detail-title').textContent=row.sheet;
   $('detail-actions').innerHTML='';
@@ -711,7 +733,7 @@ function attachEvents() {
   $('clear-finding-filters').onclick=()=>{state.rule='';state.severity='';state.findingCategory='';state.pageFind=0;render();};
   $('export-records').onclick=()=>csv(visibleRecords,data.observation_columns,'saguarodata-observations.csv');
   $('export-findings').onclick=()=>csv(visibleFindings,data.finding_columns,'saguarodata-findings.csv');
-  $('source-search').oninput=event=>{state.sourceQ=event.target.value;state.pageSource=0;renderSources();};
+  let sourceTimer;$('source-search').oninput=event=>{clearTimeout(sourceTimer);const value=event.target.value;sourceTimer=setTimeout(()=>{state.sourceQ=value;state.pageSource=0;renderSources();},180);};
   $('pair-measure').onchange=event=>{state.pairMeasure=event.target.value;state.pagePairs=0;syncHash();renderPairs();};
   $('pair-interval').onchange=event=>{state.pairInterval=event.target.value;state.pagePairs=0;syncHash();renderPairs();};
   $('summary-kind').onchange=event=>{state.summaryKind=event.target.value;state.pageSummary=0;syncHash();renderSummaries();};

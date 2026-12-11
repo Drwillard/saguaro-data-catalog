@@ -1,0 +1,30 @@
+services:
+  web:
+    image: saguarodata-web:local
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
+    volumes:
+      - ./published:/srv:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/index.html"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  pipeline:
+    image: saguarodata-pipeline:local
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.pipeline
+    profiles: ["tools"]
+    init: true
+    volumes:
+      - ./configs:/work/configs:ro
+      - ./data:/work/data
+      - ./reports:/work/reports
+      - ./imports:/imports:ro
+      - ./published:/publish
