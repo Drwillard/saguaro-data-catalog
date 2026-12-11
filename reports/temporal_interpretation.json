@@ -1,11 +1,11 @@
 {
-  "temporal_findings": 502,
+  "temporal_findings": 549,
   "findings_by_category": {
-    "integrity_violation": 9467,
+    "integrity_violation": 22933,
     "semantic_contradiction": 0,
-    "biological_transition": 320,
-    "data_quality_warning": 6228,
-    "informational": 1693
+    "biological_transition": 363,
+    "data_quality_warning": 6232,
+    "informational": 1694
   },
   "context_totals": {
     "has_any_note": 435,

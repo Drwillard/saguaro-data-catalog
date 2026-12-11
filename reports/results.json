@@ -4,6 +4,7 @@
     "census_auxiliary": 4617,
     "ecotone": 1467,
     "historic_plots": 10526,
+    "orum_section17_annual": 25315,
     "section17": 22600
   },
   "aggregate_records_by_representation": {
@@ -15,8 +16,9 @@
     "2000": 724,
     "2010": 830
   },
-  "validation_findings": 17708,
+  "validation_findings": 31222,
   "findings_by_rule": {
+    "NORMALIZED_UNIT_MISSING": 13466,
     "PROVENANCE_SOURCE_FIELD_MISSING": 9296,
     "AMBIGUOUS_ZERO_HEIGHT": 3041,
     "DUPLICATE_COORDINATES": 1797,
@@ -24,32 +26,32 @@
     "OUTSIDE_ASSIGNED_PLOT": 960,
     "UNKNOWN_SPATIAL_CRS": 437,
     "DUPLICATE_LOCAL_SOURCE_ID": 360,
-    "TEMPORAL_ARM_DECREASE": 226,
+    "TEMPORAL_ARM_DECREASE": 258,
     "DUPLICATE_ORGANISM_EVENT": 170,
     "TEMPORAL_STATUS_RESOLVED": 109,
-    "TEMPORAL_SHRINKAGE": 94,
+    "TEMPORAL_SHRINKAGE": 105,
     "TEMPORAL_MEASUREMENT_AFTER_DEATH": 49,
-    "TEMPORAL_GROWTH_OUTLIER": 21,
+    "TEMPORAL_GROWTH_OUTLIER": 25,
+    "CATEGORICAL_DRIFT": 4,
     "INFERRED_HEIGHT_UNIT": 4,
-    "CATEGORICAL_DRIFT": 3,
     "TEMPORAL_REOBSERVED": 3,
     "INVALID_OR_NULL_GEOMETRY": 1
   },
   "findings_by_category": {
-    "integrity_violation": 9467,
+    "integrity_violation": 22933,
     "semantic_contradiction": 0,
-    "biological_transition": 320,
-    "data_quality_warning": 6228,
-    "informational": 1693
+    "biological_transition": 363,
+    "data_quality_warning": 6232,
+    "informational": 1694
   },
   "temporal_interpretation": {
-    "temporal_findings": 502,
+    "temporal_findings": 549,
     "findings_by_category": {
-      "integrity_violation": 9467,
+      "integrity_violation": 22933,
       "semantic_contradiction": 0,
-      "biological_transition": 320,
-      "data_quality_warning": 6228,
-      "informational": 1693
+      "biological_transition": 363,
+      "data_quality_warning": 6232,
+      "informational": 1694
     },
     "context_totals": {
       "has_any_note": 435,
@@ -79,7 +81,7 @@
     }
   },
   "coverage": {
-    "linked_organisms": 3169,
+    "linked_organisms": 5517,
     "unlinked_observations": 54043,
     "points_with_geographic_coordinates": 19242,
     "plots_with_polygons": 165,

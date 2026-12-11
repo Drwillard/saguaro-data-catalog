@@ -15,6 +15,8 @@ def main(argv=None):
     parser.add_argument('--root',default='.',help='Project root containing configs and data')
     sub=parser.add_subparsers(dest='command',required=True)
     source=sub.add_parser('sources'); source.add_argument('action',choices=['list','discover'])
+    dryad=sub.add_parser('import-dryad', help='Register a local t8vg3 deposit without rebuilding')
+    dryad.add_argument('--source', required=True, type=Path)
     for name in ['download','inventory','build','validate','report','all','duckdb']:
         command=sub.add_parser(name)
         if name in ('download','all'): command.add_argument('--refresh',action='store_true',help='Acquire upstream bytes again, preserving changed versions')
@@ -32,6 +34,9 @@ def main(argv=None):
     trace.add_argument('--field');trace.add_argument('--table',default='organism_observations');trace.add_argument('--downstream',action='store_true');trace.add_argument('--output',type=Path)
     export=line.add_parser('export');export.add_argument('--format',choices=['json','graphml','parquet','csv'],default='json');export.add_argument('--output',type=Path)
     args=parser.parse_args(argv); root=Path(args.root).resolve()
+    if args.command=='import-dryad':
+        from .acquisition.dryad import import_local
+        print(json.dumps(import_local(root, args.source), indent=2)); return
     if args.command=='benchmark':
         from .benchmark.runner import run_benchmark,write_report
         if args.benchmark_action=='report':result=write_report(root)

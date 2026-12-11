@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>saguarodata — data archaeology</title>
 <style>body{font:16px system-ui;max-width:1200px;margin:40px auto;padding:0 24px;color:#22332a}h1,h2{color:#315a38}table{border-collapse:collapse;font-size:13px;display:block;overflow:auto}td,th{padding:7px;border:1px solid #d9e1d9;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f4ed;padding:16px;font-size:12px}article{border-top:1px solid #ccd5c5;margin:24px 0}.barrow{display:flex;align-items:center;gap:12px;margin:12px 0}.barrow span{width:170px}.barrow b{font-size:13px}</style>
-<h1>Data archaeology in longitudinal scientific monitoring</h1><p>Changing schemas, sampling frames and identifiers require explicit scientific context. All findings remain open for review; source bytes and values are preserved.</p><h2>Canonical records by sampling frame</h2><div class="barrow"><span>census</span><div style="width:60.0%;background:#467b52;height:18px"></div><b>24,222</b></div><div class="barrow"><span>census_auxiliary</span><div style="width:11.436710428536042%;background:#467b52;height:18px"></div><b>4,617</b></div><div class="barrow"><span>ecotone</span><div style="width:3.6338865494178845%;background:#467b52;height:18px"></div><b>1,467</b></div><div class="barrow"><span>historic_plots</span><div style="width:26.073817190983405%;background:#467b52;height:18px"></div><b>10,526</b></div><div class="barrow"><span>section17</span><div style="width:55.982164973990585%;background:#467b52;height:18px"></div><b>22,600</b></div><table border="1" class="dataframe">
+<h1>Data archaeology in longitudinal scientific monitoring</h1><p>Changing schemas, sampling frames and identifiers require explicit scientific context. All findings remain open for review; source bytes and values are preserved.</p><h2>Canonical records by sampling frame</h2><div class="barrow"><span>census</span><div style="width:57.40944104285997%;background:#467b52;height:18px"></div><b>24,222</b></div><div class="barrow"><span>census_auxiliary</span><div style="width:10.942919217855026%;background:#467b52;height:18px"></div><b>4,617</b></div><div class="barrow"><span>ecotone</span><div style="width:3.476989926920798%;background:#467b52;height:18px"></div><b>1,467</b></div><div class="barrow"><span>historic_plots</span><div style="width:24.948054513134505%;background:#467b52;height:18px"></div><b>10,526</b></div><div class="barrow"><span>orum_section17_annual</span><div style="width:60.0%;background:#467b52;height:18px"></div><b>25,315</b></div><div class="barrow"><span>section17</span><div style="width:53.56507999209955%;background:#467b52;height:18px"></div><b>22,600</b></div><table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>program_id</th>
@@ -23,6 +23,10 @@
     <tr>
       <td>historic_plots</td>
       <td>10526</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>25315</td>
     </tr>
     <tr>
       <td>section17</td>
@@ -60,7 +64,7 @@
     </tr>
   </tbody>
 </table><h2>Validation coverage and limits</h2><pre>{
-  &quot;linked_organisms&quot;: 3169,
+  &quot;linked_organisms&quot;: 5517,
   &quot;unlinked_observations&quot;: 54043,
   &quot;points_with_geographic_coordinates&quot;: 19242,
   &quot;plots_with_polygons&quot;: 165,
@@ -88,7 +92,7 @@
       <td>CATEGORICAL_DRIFT</td>
       <td>informational</td>
       <td>info</td>
-      <td>3</td>
+      <td>4</td>
     </tr>
     <tr>
       <td>DUPLICATE_COORDINATES</td>
@@ -127,6 +131,12 @@
       <td>1</td>
     </tr>
     <tr>
+      <td>NORMALIZED_UNIT_MISSING</td>
+      <td>integrity_violation</td>
+      <td>error</td>
+      <td>13466</td>
+    </tr>
+    <tr>
       <td>OUTSIDE_ASSIGNED_PLOT</td>
       <td>data_quality_warning</td>
       <td>warning</td>
@@ -142,13 +152,13 @@
       <td>TEMPORAL_ARM_DECREASE</td>
       <td>biological_transition</td>
       <td>warning</td>
-      <td>226</td>
+      <td>258</td>
     </tr>
     <tr>
       <td>TEMPORAL_GROWTH_OUTLIER</td>
       <td>data_quality_warning</td>
       <td>warning</td>
-      <td>21</td>
+      <td>25</td>
     </tr>
     <tr>
       <td>TEMPORAL_MEASUREMENT_AFTER_DEATH</td>
@@ -166,7 +176,7 @@
       <td>TEMPORAL_SHRINKAGE</td>
       <td>biological_transition</td>
       <td>warning</td>
-      <td>94</td>
+      <td>105</td>
     </tr>
     <tr>
       <td>TEMPORAL_STATUS_RESOLVED</td>
@@ -296,6 +306,286 @@
       <td>2894</td>
       <td>136</td>
       <td>215</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1942</td>
+      <td>1437</td>
+      <td>1437</td>
+      <td>1437</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1960</td>
+      <td>1475</td>
+      <td>1475</td>
+      <td>1475</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1968</td>
+      <td>711</td>
+      <td>711</td>
+      <td>25</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1979</td>
+      <td>559</td>
+      <td>541</td>
+      <td>223</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1980</td>
+      <td>570</td>
+      <td>483</td>
+      <td>570</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1981</td>
+      <td>104</td>
+      <td>17</td>
+      <td>104</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1983</td>
+      <td>198</td>
+      <td>23</td>
+      <td>198</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1984</td>
+      <td>212</td>
+      <td>25</td>
+      <td>212</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1985</td>
+      <td>222</td>
+      <td>47</td>
+      <td>222</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1986</td>
+      <td>241</td>
+      <td>68</td>
+      <td>241</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1987</td>
+      <td>1788</td>
+      <td>1549</td>
+      <td>1788</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1988</td>
+      <td>1150</td>
+      <td>583</td>
+      <td>53</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1989</td>
+      <td>340</td>
+      <td>82</td>
+      <td>340</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1990</td>
+      <td>287</td>
+      <td>24</td>
+      <td>287</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1991</td>
+      <td>320</td>
+      <td>29</td>
+      <td>320</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1992</td>
+      <td>570</td>
+      <td>37</td>
+      <td>570</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1993</td>
+      <td>601</td>
+      <td>256</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1994</td>
+      <td>444</td>
+      <td>46</td>
+      <td>444</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1995</td>
+      <td>469</td>
+      <td>49</td>
+      <td>469</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1996</td>
+      <td>485</td>
+      <td>60</td>
+      <td>485</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1997</td>
+      <td>631</td>
+      <td>173</td>
+      <td>631</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1998</td>
+      <td>847</td>
+      <td>383</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1999</td>
+      <td>617</td>
+      <td>165</td>
+      <td>617</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2000</td>
+      <td>743</td>
+      <td>291</td>
+      <td>743</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2001</td>
+      <td>598</td>
+      <td>149</td>
+      <td>598</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2002</td>
+      <td>594</td>
+      <td>134</td>
+      <td>594</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2003</td>
+      <td>700</td>
+      <td>239</td>
+      <td>587</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2004</td>
+      <td>600</td>
+      <td>135</td>
+      <td>600</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2005</td>
+      <td>717</td>
+      <td>264</td>
+      <td>717</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2006</td>
+      <td>706</td>
+      <td>276</td>
+      <td>706</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2007</td>
+      <td>686</td>
+      <td>268</td>
+      <td>686</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2008</td>
+      <td>673</td>
+      <td>269</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2009</td>
+      <td>660</td>
+      <td>276</td>
+      <td>660</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2010</td>
+      <td>655</td>
+      <td>287</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2011</td>
+      <td>645</td>
+      <td>302</td>
+      <td>645</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2012</td>
+      <td>618</td>
+      <td>2</td>
+      <td>618</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2013</td>
+      <td>615</td>
+      <td>165</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2014</td>
+      <td>613</td>
+      <td>168</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2015</td>
+      <td>608</td>
+      <td>175</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2016</td>
+      <td>606</td>
+      <td>186</td>
+      <td>0</td>
     </tr>
     <tr>
       <td>section17</td>
@@ -429,6 +719,744 @@
       <td>2014</td>
       <td>NaN</td>
       <td>2758</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1942</td>
+      <td>not_collected</td>
+      <td>1437</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1960</td>
+      <td>not_collected</td>
+      <td>1475</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1968</td>
+      <td>not_collected</td>
+      <td>711</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1979</td>
+      <td>height_class_code</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1979</td>
+      <td>not_collected</td>
+      <td>532</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1979</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1979</td>
+      <td>NaN</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1980</td>
+      <td>height_class_code</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1980</td>
+      <td>not_collected</td>
+      <td>469</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1980</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1980</td>
+      <td>NaN</td>
+      <td>87</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1981</td>
+      <td>height_class_code</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1981</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1981</td>
+      <td>NaN</td>
+      <td>87</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1983</td>
+      <td>height_class_code</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1983</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1983</td>
+      <td>NaN</td>
+      <td>175</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1984</td>
+      <td>height_class_code</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1984</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>21</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1984</td>
+      <td>NaN</td>
+      <td>187</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1985</td>
+      <td>height_class_code</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1985</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>43</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1985</td>
+      <td>NaN</td>
+      <td>175</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1986</td>
+      <td>height_class_code</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1986</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>61</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1986</td>
+      <td>NaN</td>
+      <td>173</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1987</td>
+      <td>height_class_code</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1987</td>
+      <td>not_collected</td>
+      <td>1474</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1987</td>
+      <td>not_measurable</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1987</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>65</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1987</td>
+      <td>NaN</td>
+      <td>239</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1988</td>
+      <td>height_class_code</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1988</td>
+      <td>not_collected</td>
+      <td>519</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1988</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>53</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1988</td>
+      <td>NaN</td>
+      <td>567</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1989</td>
+      <td>height_class_code</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1989</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>68</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1989</td>
+      <td>NaN</td>
+      <td>258</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1990</td>
+      <td>height_class_code</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1990</td>
+      <td>NaN</td>
+      <td>263</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1991</td>
+      <td>height_class_code</td>
+      <td>29</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1991</td>
+      <td>NaN</td>
+      <td>291</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1992</td>
+      <td>height_class_code</td>
+      <td>37</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1992</td>
+      <td>NaN</td>
+      <td>533</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1993</td>
+      <td>height_class_code</td>
+      <td>43</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1993</td>
+      <td>not_collected</td>
+      <td>213</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1993</td>
+      <td>NaN</td>
+      <td>345</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1994</td>
+      <td>height_class_code</td>
+      <td>46</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1994</td>
+      <td>NaN</td>
+      <td>398</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1995</td>
+      <td>height_class_code</td>
+      <td>49</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1995</td>
+      <td>NaN</td>
+      <td>420</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1996</td>
+      <td>height_class_code</td>
+      <td>57</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1996</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1996</td>
+      <td>NaN</td>
+      <td>425</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1997</td>
+      <td>height_class_code</td>
+      <td>61</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1997</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>112</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1997</td>
+      <td>NaN</td>
+      <td>458</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1998</td>
+      <td>height_class_code</td>
+      <td>73</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1998</td>
+      <td>not_collected</td>
+      <td>213</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1998</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>97</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1998</td>
+      <td>NaN</td>
+      <td>464</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1999</td>
+      <td>height_class_code</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1999</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>80</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>1999</td>
+      <td>NaN</td>
+      <td>452</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2000</td>
+      <td>height_class_code</td>
+      <td>91</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2000</td>
+      <td>not_collected</td>
+      <td>137</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2000</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>63</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2000</td>
+      <td>NaN</td>
+      <td>452</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2001</td>
+      <td>height_class_code</td>
+      <td>103</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2001</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>46</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2001</td>
+      <td>NaN</td>
+      <td>449</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2002</td>
+      <td>height_class_code</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2002</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2002</td>
+      <td>NaN</td>
+      <td>460</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2003</td>
+      <td>height_class_code</td>
+      <td>119</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2003</td>
+      <td>not_collected</td>
+      <td>112</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2003</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2003</td>
+      <td>NaN</td>
+      <td>461</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2004</td>
+      <td>height_class_code</td>
+      <td>130</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2004</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2004</td>
+      <td>NaN</td>
+      <td>465</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2005</td>
+      <td>height_class_code</td>
+      <td>247</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2005</td>
+      <td>not_measurable</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2005</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2005</td>
+      <td>NaN</td>
+      <td>453</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2006</td>
+      <td>height_class_code</td>
+      <td>257</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2006</td>
+      <td>not_measurable</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2006</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2006</td>
+      <td>NaN</td>
+      <td>430</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2007</td>
+      <td>height_class_code</td>
+      <td>253</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2007</td>
+      <td>not_measurable</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2007</td>
+      <td>unresolved_source_code_or_zero</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2007</td>
+      <td>NaN</td>
+      <td>418</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2008</td>
+      <td>height_class_code</td>
+      <td>263</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2008</td>
+      <td>not_collected</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2008</td>
+      <td>not_measurable</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2008</td>
+      <td>NaN</td>
+      <td>404</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2009</td>
+      <td>height_class_code</td>
+      <td>273</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2009</td>
+      <td>not_measurable</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2009</td>
+      <td>NaN</td>
+      <td>384</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2010</td>
+      <td>height_class_code</td>
+      <td>283</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2010</td>
+      <td>not_measurable</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2010</td>
+      <td>NaN</td>
+      <td>368</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2011</td>
+      <td>height_class_code</td>
+      <td>299</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2011</td>
+      <td>not_measurable</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2011</td>
+      <td>NaN</td>
+      <td>343</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2012</td>
+      <td>not_measurable</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2012</td>
+      <td>NaN</td>
+      <td>616</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2013</td>
+      <td>height_class_code</td>
+      <td>164</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2013</td>
+      <td>not_measurable</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2013</td>
+      <td>NaN</td>
+      <td>450</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2014</td>
+      <td>height_class_code</td>
+      <td>165</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2014</td>
+      <td>not_collected</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2014</td>
+      <td>not_measurable</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2014</td>
+      <td>NaN</td>
+      <td>445</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2015</td>
+      <td>height_class_code</td>
+      <td>173</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2015</td>
+      <td>not_collected</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2015</td>
+      <td>not_measurable</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2015</td>
+      <td>NaN</td>
+      <td>433</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2016</td>
+      <td>height_class_code</td>
+      <td>183</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2016</td>
+      <td>not_collected</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2016</td>
+      <td>not_measurable</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>2016</td>
+      <td>NaN</td>
+      <td>420</td>
     </tr>
     <tr>
       <td>section17</td>
@@ -619,7 +1647,8 @@
     &quot;height_source_column&quot;: &quot;Height_2010&quot;,
     &quot;arms_source_column&quot;: &quot;Arms_2010&quot;,
     &quot;browning_missing_reason&quot;: null,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -769,7 +1798,8 @@
       &quot;height_source_column&quot;: &quot;Height_2001&quot;,
       &quot;arms_source_column&quot;: &quot;Arms_2001&quot;,
       &quot;browning_missing_reason&quot;: null,
-      &quot;height_class_raw&quot;: null
+      &quot;height_class_raw&quot;: null,
+      &quot;height_class_source_column&quot;: null
     }
   ]
 }</pre></article><article><h3>2. TEMPORAL_SHRINKAGE</h3><p>Large height decrease detected. Possible explanations include top/stem breakage, measurement differences, source-unit problems, transcription error, or identity mismatch.</p><pre>{
@@ -859,7 +1889,8 @@
     &quot;height_source_column&quot;: &quot;Height_2001&quot;,
     &quot;arms_source_column&quot;: &quot;Arms_2001&quot;,
     &quot;browning_missing_reason&quot;: null,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -1009,7 +2040,8 @@
       &quot;height_source_column&quot;: &quot;Height_1975&quot;,
       &quot;arms_source_column&quot;: &quot;Arms_1975&quot;,
       &quot;browning_missing_reason&quot;: null,
-      &quot;height_class_raw&quot;: null
+      &quot;height_class_raw&quot;: null,
+      &quot;height_class_source_column&quot;: null
     }
   ]
 }</pre></article><article><h3>3. TEMPORAL_GROWTH_OUTLIER</h3><p>Statistical screening only; no biological maximum asserted.</p><pre>{
@@ -1099,7 +2131,8 @@
     &quot;height_source_column&quot;: &quot;Height_2010&quot;,
     &quot;arms_source_column&quot;: &quot;Arms_2010&quot;,
     &quot;browning_missing_reason&quot;: null,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -1249,7 +2282,8 @@
       &quot;height_source_column&quot;: &quot;Height_2001&quot;,
       &quot;arms_source_column&quot;: &quot;Arms_2001&quot;,
       &quot;browning_missing_reason&quot;: null,
-      &quot;height_class_raw&quot;: null
+      &quot;height_class_raw&quot;: null,
+      &quot;height_class_source_column&quot;: null
     }
   ]
 }</pre></article><article><h3>4. TEMPORAL_ARM_DECREASE</h3><p>Arm count decreased between surveys. Saguaros can lose arms through breakage or damage; review source notes and measurements before interpreting this as an error.</p><pre>{
@@ -1339,7 +2373,8 @@
     &quot;height_source_column&quot;: &quot;Height_2001&quot;,
     &quot;arms_source_column&quot;: &quot;Arms_2001&quot;,
     &quot;browning_missing_reason&quot;: null,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -1489,7 +2524,8 @@
       &quot;height_source_column&quot;: &quot;Height_1975&quot;,
       &quot;arms_source_column&quot;: &quot;Arms_1975&quot;,
       &quot;browning_missing_reason&quot;: null,
-      &quot;height_class_raw&quot;: null
+      &quot;height_class_raw&quot;: null,
+      &quot;height_class_source_column&quot;: null
     }
   ]
 }</pre></article><article><h3>5. OUTSIDE_ASSIGNED_PLOT</h3><p>Boundary/GPS differences or plot assignment require review.</p><pre>{
@@ -1579,7 +2615,8 @@
     &quot;height_source_column&quot;: &quot;Height_2001&quot;,
     &quot;arms_source_column&quot;: &quot;Arms_2001&quot;,
     &quot;browning_missing_reason&quot;: null,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -1782,7 +2819,8 @@
     &quot;height_source_column&quot;: &quot;Height (m)&quot;,
     &quot;arms_source_column&quot;: &quot;Arms&quot;,
     &quot;browning_missing_reason&quot;: &quot;not_collected&quot;,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -1930,7 +2968,8 @@
     &quot;height_source_column&quot;: &quot;Height_2001&quot;,
     &quot;arms_source_column&quot;: &quot;Arms_2001&quot;,
     &quot;browning_missing_reason&quot;: null,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -2116,7 +3155,8 @@
     &quot;height_source_column&quot;: &quot;Height_2001&quot;,
     &quot;arms_source_column&quot;: &quot;Arms_2001&quot;,
     &quot;browning_missing_reason&quot;: null,
-    &quot;height_class_raw&quot;: null
+    &quot;height_class_raw&quot;: null,
+    &quot;height_class_source_column&quot;: null
   },
   &quot;provenance&quot;: [
     {
@@ -7610,6 +8650,27 @@
       <td>303</td>
       <td>25</td>
       <td>EPSG:26912</td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>csv</td>
+      <td>76</td>
+      <td>11</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>csv</td>
+      <td>2352</td>
+      <td>86</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>orum_section17_annual</td>
+      <td>csv</td>
+      <td>9300</td>
+      <td>4</td>
+      <td></td>
     </tr>
   </tbody>
 </table></html>

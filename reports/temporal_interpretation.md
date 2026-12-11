@@ -2,17 +2,17 @@
 
 Temporal findings identify transitions requiring review. They do not classify biological change as data corruption. A value can be structurally valid while its meaning depends on organism identity, time, field protocol and observation notes.
 
-Total temporal findings: 502. Counts below are findings/pairs, not unique cacti or independent note texts. A note is counted if either member has nonempty commentary. Explicit alive/dead status uses the same conservative note parser and survey-year guard as ingestion. Operational tags use exact documented phrases only. These counts show potential context, not proof that a note explains a transition.
+Total temporal findings: 549. Counts below are findings/pairs, not unique cacti or independent note texts. A note is counted if either member has nonempty commentary. Explicit alive/dead status uses the same conservative note parser and survey-year guard as ingestion. Operational tags use exact documented phrases only. These counts show potential context, not proof that a note explains a transition.
 
 ## Categories in all real validation findings
 
 | finding_category | count |
 | --- | --- |
-| integrity_violation | 9467 |
+| integrity_violation | 22933 |
 | semantic_contradiction | 0 |
-| biological_transition | 320 |
-| data_quality_warning | 6228 |
-| informational | 1693 |
+| biological_transition | 363 |
+| data_quality_warning | 6232 |
+| informational | 1694 |
 
 Integrity-violation labels identify declared constraint/evidence-chain breaches; they are not adjudications of which biological source value is wrong.
 
@@ -20,12 +20,12 @@ Integrity-violation labels identify declared constraint/evidence-chain breaches;
 
 | rule_id | finding_category | severity | count | has_any_note | has_explicit_alive_dead_note | has_explicit_status_note | has_review_annotation | has_tag_only_or_off_plot | has_not_measured_annotation | has_verify_status | verify_yes | verify_no | verify_not_found |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| TEMPORAL_SHRINKAGE | biological_transition | warning | 94 | 80 | 47 | 47 | 0 | 0 | 0 | 94 | 74 | 19 | 1 |
-| TEMPORAL_ARM_DECREASE | biological_transition | warning | 226 | 177 | 100 | 109 | 0 | 0 | 0 | 226 | 179 | 35 | 12 |
+| TEMPORAL_SHRINKAGE | biological_transition | warning | 105 | 80 | 47 | 47 | 0 | 0 | 0 | 94 | 74 | 19 | 1 |
+| TEMPORAL_ARM_DECREASE | biological_transition | warning | 258 | 177 | 100 | 109 | 0 | 0 | 0 | 226 | 179 | 35 | 12 |
 | TEMPORAL_STATUS_CONTRADICTION | semantic_contradiction | warning | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | TEMPORAL_MEASUREMENT_AFTER_DEATH | data_quality_warning | warning | 49 | 49 | 49 | 49 | 0 | 0 | 0 | 49 | 46 | 2 | 1 |
 | TEMPORAL_REOBSERVED | informational | info | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 3 | 3 | 0 | 0 |
-| TEMPORAL_GROWTH_OUTLIER | data_quality_warning | warning | 21 | 17 | 15 | 15 | 0 | 0 | 0 | 21 | 21 | 0 | 0 |
+| TEMPORAL_GROWTH_OUTLIER | data_quality_warning | warning | 25 | 17 | 15 | 15 | 0 | 0 | 0 | 21 | 21 | 0 | 0 |
 | TEMPORAL_STATUS_RESOLVED | informational | info | 109 | 109 | 109 | 109 | 0 | 0 | 0 | 109 | 86 | 23 | 0 |
 
 ## Pair-level totals

@@ -42,11 +42,23 @@ def build(root='.'):
     observations, plants, aggregates, spatial = [], [], [], []
     adapters = {'census': census, 'historic_plots': historic, 'section17': section17, 'vegetation': vegetation}
     schema_history = []
+    dryad_demographics = []
     for entry in manifest:
         path = root / entry['local_filename']
         if sha256(path) != entry['sha256']:
             raise ValueError(f'Raw integrity failure: {path}')
-        if path.suffix.lower() in ('.xls', '.xlsx'):
+        if entry['dataset'] == 'orum_section17_annual' and path.suffix.lower() == '.csv':
+            from .ingest.dryad import ingest as ingest_dryad
+            frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+            if path.name.startswith('SaguaroCensusData'):
+                rows, demographic_rows = ingest_dryad(entry, frame)
+                observations.extend(rows)
+                dryad_demographics.extend(demographic_rows)
+            else:
+                table = 'dryad_growth_reference' if path.name.startswith('SaguaroYearHeightGrowth') else 'dryad_survivorship_reference'
+                references = [dict(**lineage(entry, 'csv', i + 2), **row.to_dict()) for i, row in frame.iterrows()]
+                write_table(root, table, references)
+        elif path.suffix.lower() in ('.xls', '.xlsx'):
             for sheet, header, frame in read_sheets(path):
                 schema_history.append(dict(program_id=entry['dataset'], source_file=entry['local_filename'],
                     source_sheet=sheet, header_row=header, fields_json=json.dumps(list(map(str, frame.columns))),
@@ -99,6 +111,7 @@ def build(root='.'):
                         geometry_valid=bool(geometry.is_valid) if geometry is not None else False,
                         geometry_type=geometry.geom_type if geometry is not None else None))
     obs = pd.DataFrame(observations)
+    write_table(root, 'dryad_demographics', dryad_demographics, ['organism_id', 'program_id', 'inclusion_status'])
     # Transform only explicitly supported projected coordinates. Preserve original.
     transform = Transformer.from_crs('EPSG:26912', 'EPSG:4326', always_xy=True)
     mask = obs['coordinate_crs'].eq('EPSG:26912') & obs['x'].notna() & obs['y'].notna()
@@ -119,7 +132,7 @@ def build(root='.'):
         program = row['program_id']
         name = plot_id.split(':', 1)[1]
         plots.setdefault(plot_id, dict(plot_id=plot_id, program_id=program, canonical_plot_name=name,
-            source_plot_id=name, district=None, area_m2=100.0 if program == 'vegetation' else (20000.0 if program == 'historic_plots' else None),
+            source_plot_id=name, district=None, area_m2=100.0 if program == 'vegetation' else (20000.0 if program == 'historic_plots' else (40000.0 if program == 'orum_section17_annual' else None)),
             geometry=None, crs=None, geometry_source=None, spatial_precision=None))
         maps.append(dict(source_dataset=row['source_dataset'], source_file=row['source_file'], source_sheet=row['source_sheet'],
             source_value=str(row.get('source_plot_id', name)), canonical_value=plot_id,
@@ -136,9 +149,21 @@ def build(root='.'):
         if plot_id in plots and feature['geometry'] is not None:
             plots[plot_id].update(geometry=feature['geometry'], crs=feature['crs'], geometry_source=feature['feature_id'])
     write_table(root, 'plots', list(plots.values()))
+    # Exact documented grid labels; preserve independent program membership.
+    relationships = []
+    for plot_id in plots:
+        if plot_id.startswith('orum_section17_annual:'):
+            parent = 'section17:' + plot_id.split(':', 1)[1]
+            if parent in plots:
+                relationships.append(dict(plot_id=plot_id, related_plot_id=parent,
+                    relationship='same_named_grid_in_overlapping_sampling_frames',
+                    evidence='Dryad census README PLOTID; Orum et al. 2016 Methods; exact Section17 grid label',
+                    pooling_policy='Do not sum overlapping population counts'))
+    write_table(root, 'plot_relationships', relationships, ['plot_id','related_plot_id','relationship','evidence','pooling_policy'])
     write_table(root, 'plot_identifier_map', pd.DataFrame(maps).drop_duplicates())
     organisms = obs[obs.organism_id.notna()][['organism_id','program_id','plot_id','source_individual_id']].drop_duplicates()
     organisms['linkage_evidence'] = 'Shared longitudinal workbook row; 71G excluded per 2002 report'
+    organisms.loc[organisms.program_id.eq('orum_section17_annual'), 'linkage_evidence'] = 'Dryad README documents SAGUAROID within this study; no cross-program individual linkage'
     write_table(root, 'organisms', organisms)
     mapping = organisms.rename(columns={'source_individual_id':'source_value', 'organism_id':'canonical_value'}).copy()
     mapping['mapping_method'] = 'documented shared-row identifier'
@@ -185,6 +210,11 @@ def build(root='.'):
             ('height_m', row.get('height_source_column'), row['height_raw'], f"height_to_m:{row['height_normalization_unit']}" if row['height_normalization_unit'] else 'continuous_height_not_collected', 'inferred' if row['unit_source']=='inferred' else 'normalized'),
             ('arm_count', row.get('arms_source_column'), row['arm_count_raw'], 'parse_numeric_without_zero_fill', 'normalized'),
             ('status', 'Dead' if row['status_source']=='explicit_field' else ('Notes_'+str(row['survey_year']) if row['program_id']=='historic_plots' else 'Comments'), row['status_raw'], 'exact_status_phrase', 'normalized')):
+            if row['program_id'] == 'orum_section17_annual':
+                if field == 'status':
+                    column, transform_name = 'YRDEAD', 'shared_life_history_year_only_no_annual_expansion'
+                elif field == 'height_m' and pd.isna(row.get('height_m')):
+                    transform_name = 'withhold_continuous_height_for_code_class_or_missing'
             provenance.append(dict(**source, observation_id=row['observation_id'], table='organism_observations',
                 field=field, source_column=column, source_value=value, normalized_value=None if pd.isna(row.get(field)) else str(row.get(field)),
                 transformation=transform_name, value_kind=kind))
@@ -193,6 +223,11 @@ def build(root='.'):
                 source_column='UTM_X_83,UTM_Y_83' if row['program_id']=='historic_plots' else 'x_coord,y_coord',
                 source_value=json.dumps([row['x'],row['y']]), normalized_value=json.dumps([row['longitude'],row['latitude']]),
                 transformation='pyproj EPSG:26912 -> EPSG:4326 always_xy', value_kind='normalized'))
+        if row['program_id'] == 'orum_section17_annual' and pd.notna(row.get('height_class_source_column')):
+            provenance.append(dict(**source, observation_id=row['observation_id'], table='organism_observations',
+                field='height_class_raw', source_column=row['height_class_source_column'],
+                source_value=str(json.loads(row['raw_values_json'])[row['height_class_source_column']]),
+                normalized_value=row['height_class_raw'], transformation='preserve_class_without_point_height', value_kind='normalized'))
         if isinstance(row.get('verification_source_column'),str) and row['verification_source_column']:
             provenance.append(dict(**source,observation_id=row['observation_id'],table='organism_observations',field='verification_status',
                 source_column=row['verification_source_column'],source_value=row['verification_raw'],normalized_value=row['verification_status'],
@@ -214,7 +249,7 @@ def build(root='.'):
         selected_sources=[dict(file=e['local_filename'],sha256=e['sha256']) for e in manifest],
         configuration_sha256={str(p.relative_to(root)):sha256(p) for p in sorted((root/'configs').rglob('*.yaml'))},
         implementation_sha256={str(p.relative_to(Path(__file__).parent)):sha256(p) for p in sorted(Path(__file__).parent.rglob('*.py'))},
-        identity_policy='Historic shared-row IDs except 71G; no Census/Section17 linkage'), indent=2))
+        identity_policy='Historic shared-row IDs except 71G; Dryad study-scoped SAGUAROID; no cross-program individual linkage'), indent=2))
     return obs
 
 def _installed(name):
