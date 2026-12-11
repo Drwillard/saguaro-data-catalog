@@ -17,7 +17,9 @@ def test_explorer_exports_complete_auditable_records(fixture_root):
     for row in rows:
         entity=row['observation_id']
         detail=json.loads((folder/'details'/f'{entity[:2]}.json').read_text())[entity]
-        assert detail['raw'] and detail['canonical']['source_sha256']
+        raw_key=detail['raw_reference']
+        raw=json.loads((folder/'raw'/f'{raw_key[:2]}.json').read_text())[raw_key]
+        assert raw and detail['canonical']['source_sha256']
         assert detail['canonical']['source_row']>=1
         if row['height_m'] is None:
             assert detail['canonical']['height_missing_reason']
@@ -35,3 +37,9 @@ def test_explorer_exports_complete_auditable_records(fixture_root):
     assert manifest['linked_measurement_pairs']==3
     assert manifest['presentation_assets']['app.js']
     assert len(payload['summaries']['plot'])==2
+
+    import gzip
+    assert gzip.decompress((folder/'data.json.gz').read_bytes()) == (folder/'data.json').read_bytes()
+    sources=json.loads((folder/'sources.json').read_text())
+    assert all('fields' not in row for row in sources['inventory'])
+    assert all(json.loads((folder/row['profile_url']).read_text())['fields'] for row in sources['inventory'] if row['columns'])

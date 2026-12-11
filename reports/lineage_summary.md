@@ -4,48 +4,48 @@ Derived evidence-flow node/edge tables; canonical tables and the raw manifest re
 
 | Node type | Count |
 |---|---:|
-| canonical_field | 3,023,324 |
-| canonical_observation | 152,227 |
-| organism | 3,169 |
-| plot | 610 |
-| source_artifact | 25 |
-| source_field | 196,882 |
-| source_reference | 15 |
-| source_row | 145,325 |
-| source_sheet | 763 |
-| survey_event | 26 |
-| transformation | 223,852 |
-| validation_finding | 17,708 |
+| canonical_field | 4,099,356 |
+| canonical_observation | 177,542 |
+| organism | 5,517 |
+| plot | 616 |
+| source_artifact | 31 |
+| source_field | 236,464 |
+| source_reference | 16 |
+| source_row | 147,673 |
+| source_sheet | 766 |
+| survey_event | 66 |
+| transformation | 315,247 |
+| validation_finding | 31,222 |
 
 | Edge type | Count |
 |---|---:|
-| belongs_to | 3,023,324 |
-| contains | 342,970 |
-| contributes | 502 |
-| derives | 243,094 |
+| belongs_to | 4,099,356 |
+| contains | 384,903 |
+| contributes | 549 |
+| derives | 334,489 |
 | geometry_for | 165 |
-| has_observation | 140,041 |
-| references | 25 |
-| represents | 152,227 |
-| row_lineage_only | 2,780,230 |
-| transformed_by | 210,458 |
-| triggered | 17,708 |
-| uncollected_or_unmapped_input | 13,394 |
-| validated_by | 20,777 |
+| has_observation | 215,986 |
+| references | 31 |
+| represents | 177,542 |
+| row_lineage_only | 3,764,867 |
+| transformed_by | 276,681 |
+| triggered | 31,222 |
+| uncollected_or_unmapped_input | 38,566 |
+| validated_by | 34,338 |
 
 ## Provenance coverage
 
-- observations: 65,326
-- observations_row_lineage_complete: 65,326
-- expected_normalized_fields: 223,852
-- normalized_fields_with_transformation: 223,852
-- normalized_fields_with_verified_source_mapping: 214,556
-- observations_complete_field_lineage: 56,030
-- observations_all_expected_transforms: 65,326
-- canonical_fields_without_explicit_mapping: 2,258,824
-- findings: 17,708
-- findings_complete_source_row_lineage: 17,708
-- findings_complete_evidence_lineage: 6,300
+- observations: 90,641
+- observations_row_lineage_complete: 90,641
+- expected_normalized_fields: 299,797
+- normalized_fields_with_transformation: 299,797
+- normalized_fields_with_verified_source_mapping: 290,501
+- observations_complete_field_lineage: 81,345
+- observations_all_expected_transforms: 90,641
+- canonical_fields_without_explicit_mapping: 3,243,461
+- findings: 31,222
+- findings_complete_source_row_lineage: 31,222
+- findings_complete_evidence_lineage: 6,347
 
 Orphan edges: 0; longest recorded evidence-flow path: 8 edges; nodes without a resolved acyclic depth: 0.
 
@@ -59,7 +59,7 @@ Row-lineage completeness means an existing manifest artifact, inventoried sheet/
 
 ## Executed temporal finding trace
 
-Finding `da7a103cd6d8ed6e4c574ef4` (`TEMPORAL_SHRINKAGE`) has 118 nodes and 206 edges in its upstream evidence slice.
+Finding `da7a103cd6d8ed6e4c574ef4` (`TEMPORAL_SHRINKAGE`) has 120 nodes and 210 edges in its upstream evidence slice.
 
 Canonical records (including boundary context): `spatial_features/e25ddc69682f4e9c19d738fa`, `organism_observations/b2948765148316bd69993086`, `organism_observations/8d23997dd017594d7091a10c`
 

@@ -1,0 +1,9 @@
+**
+!deploy/
+!deploy/**
+!src/
+!src/**
+!pyproject.toml
+!requirements-lock.txt
+!README.md
+**/__pycache__

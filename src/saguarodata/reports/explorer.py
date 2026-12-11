@@ -8,6 +8,8 @@ from shapely import from_wkb, transform
 from shapely.geometry import mapping
 from pyproj import Transformer
 from ..jsonutil import dumps, sanitize
+from .storage import Records, write_shards, precompress
+from ..normalize.identifiers import stable_id
 from ..acquisition.checksums import sha256
 from ..lineage.trace import finding_node,observation_node,field_node,edge_id,evidence_entities,node_id,plain
 
@@ -23,6 +25,11 @@ AGGREGATE_COLUMNS=['observation_id','program_id','survey_year','plot_id','repres
 def _records(frame):
     return sanitize(frame.to_dict('records'))
 
+def _iter_records(frame, size=1000):
+    for start in range(0, len(frame), size):
+        yield from _records(frame.iloc[start:start + size])
+
+
 def _decode(value):
     if isinstance(value, str):
         try: return json.loads(value)
@@ -30,6 +37,11 @@ def _decode(value):
     return value
 
 def export_explorer(root, ds, summary):
+    with Records() as details, Records() as raw_rows:
+        _export_explorer(root, ds, summary, details, raw_rows)
+
+
+def _export_explorer(root, ds, summary, details, raw_rows):
     root = Path(root)
     folder = root / 'reports/explorer'
     folder.mkdir(parents=True, exist_ok=True)
@@ -63,22 +75,24 @@ def export_explorer(root, ds, summary):
                     annual_growth_m=(after['height_m']-before['height_m'])/elapsed if height_valid else None,
                     arms_before=before['arm_count'] if arms_valid else None,arms_after=after['arm_count'] if arms_valid else None))
     findings = _records(ds.validation_findings())
-    details = {}
     for row in observations:
         entity = row['observation_id']
+        raw_key = row['source_row_id']
+        raw_rows[raw_key] = _decode(row.pop('raw_values_json'))
         canonical = {k: v for k, v in row.items() if k != 'raw_values_json'}
         details[entity] = dict(kind='observation', canonical=canonical,
-            raw=_decode(row['raw_values_json']), transforms=[], findings=[])
+            raw_reference=raw_key, transforms=[], findings=[])
     # Non-organism records can also be reached from findings or the source register.
     for name in ['vegetation_observations', 'plot_observations']:
         for row in _records(ds.table(name)):
             details[row['observation_id']] = dict(kind=name, canonical={k:v for k,v in row.items() if k!='raw_values_json'},
                 raw=_decode(row.get('raw_values_json', '{}')), transforms=[], findings=[])
     transform_fields=['field','source_column','source_value','normalized_value','transformation','value_kind']
-    for row in _records(ds.table('provenance')[['observation_id']+transform_fields]):
+    for row in _iter_records(ds.table('provenance')[['observation_id']+transform_fields]):
         entry = details.get(row['observation_id'])
         if entry:
             entry['transforms'].append({key: row.get(key) for key in transform_fields})
+            details[row['observation_id']] = entry
     spatial = ds.table('spatial_features')
     spatial_ids = {row['entity_identifier'] for row in findings if row['table']=='spatial_features'}
     plot_rows={row['plot_id']:row for row in _records(ds.plots())}
@@ -86,7 +100,7 @@ def export_explorer(root, ds, summary):
     for row in findings:
         value=_decode(row.get('observed_value'))
         if isinstance(value,dict) and value.get('previous_feature'):spatial_ids.add(value['previous_feature'])
-    for row in _records(spatial[spatial.feature_id.isin(spatial_ids)]):
+    for row in _iter_records(spatial[spatial.feature_id.isin(spatial_ids)]):
         geometry=row.pop('geometry', None)
         row['geometry']=plain(geometry)
         attributes = _decode(row.pop('attributes_json'))
@@ -119,15 +133,15 @@ def export_explorer(root, ds, summary):
         target = details.get(entity)
         if target:
             target['findings'].append(row)
+            details[entity] = target
         observation = obs_index.get(entity, {})
         compact = dict(row, program_id=observation.get('program_id') or (lineage or {}).get('source_dataset'),
             survey_year=observation.get('survey_year'), plot_id=observation.get('plot_id'))
         finding_rows.append([compact.get(c) for c in FINDING_COLUMNS])
-    shards = {}
     from ..lineage.trace import evidence_trace
     file_index={row['local_filename']:row for row in _records(ds.table('source_files'))}
     column_index={(row['file'],row['sheet']):_decode(row['original_columns']) for row in _records(ds.table('source_inventory'))}
-    for entity, entry in details.items():
+    def add_graph(entity, entry):
         row=entry['canonical'];table='organism_observations' if entry['kind']=='observation' else entry['kind']
         fields=sorted({field for trace in entry['transforms'] for field in trace['field'].split(',')})
         if table=='spatial_features':fields=['geometry','crs']
@@ -137,9 +151,9 @@ def export_explorer(root, ds, summary):
         # full lineage graph, avoiding a separate UI provenance model.
         entry['lineage']=dict(root=graph['root'],nodes=[[n['id'],n['type'],n['label'],n['attributes']] for n in graph['nodes']],
             edges=[[e['id'],e['source'],e['target'],e['type']] for e in graph['edges']])
-        shards.setdefault(entity[:2], {})[entity] = entry
-    for prefix, contents in shards.items():
-        (details_folder / f'{prefix}.json').write_text(dumps(contents, separators=(',', ':'), default=str), encoding='utf8')
+        return entry
+    write_shards(details_folder, details, add_graph)
+    write_shards(folder / 'raw', raw_rows)
     geometry = []
     for row in ds.plots().to_dict('records'):
         if not isinstance(row.get('geometry'), (bytes,bytearray)) or not isinstance(row.get('crs'),str) or not row['crs']:
@@ -166,6 +180,14 @@ def export_explorer(root, ds, summary):
             row[key] = _decode(row.get(key))
         for field in row.get('fields', []):
             field['categories'] = _decode(field.get('categories'))
+    profile_folder = folder / 'profiles'
+    profile_folder.mkdir(exist_ok=True)
+    for row in inventory:
+        profile_id = stable_id(row['file'], row['sheet'])
+        (profile_folder / (profile_id + '.json')).write_text(dumps(row, separators=(',', ':'), default=str), encoding='utf8')
+        row['profile_url'] = 'profiles/' + profile_id + '.json'
+        for key in ['fields', 'original_columns', 'candidate_id_fields', 'coordinate_columns', 'measurement_columns']:
+            row.pop(key, None)
     sources = dict(inventory=inventory, schemas=_records(ds.table('schema_evolution')),
         protocols=_records(ds.table('protocol_fields')))
     (folder / 'sources.json').write_text(dumps(sources, separators=(',', ':'), default=str), encoding='utf8')
@@ -187,3 +209,4 @@ def export_explorer(root, ds, summary):
         presentation_assets={path.name:sha256(path) for path in sorted(assets.iterdir()) if path.is_file()},
         observations=len(observations),findings=len(findings),linked_measurement_pairs=len(pairs),detail_entities=len(details))
     (folder/'manifest.json').write_text(dumps(manifest,indent=2),encoding='utf8')
+    precompress(folder)

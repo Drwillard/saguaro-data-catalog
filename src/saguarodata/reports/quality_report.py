@@ -7,6 +7,16 @@ from ..api.dataset import Dataset
 from ..jsonutil import dumps, sanitize
 
 def report(root='.'):
+    from .storage import report_lock
+    with report_lock(root) as folder:
+        incomplete = folder / '.incomplete'
+        incomplete.touch()
+        result = _report(root)
+        incomplete.unlink()
+        return result
+
+
+def _report(root):
     root=Path(root)
     ds=Dataset(root/'data/processed')
     obs=ds.observations()
@@ -99,5 +109,7 @@ def report(root='.'):
     markdown+='## Supported conference-paper claims\n\n- Source-aware adapters must separate aggregate densities from individual measurements; the Census workbook contains both.\n- Shared source identifiers can support histories while documented tag loss makes the same strategy unsafe on 71G.\n- Temporal height and arm rules reveal review candidates that pass nonnegative scalar validation; see actual counts above.\n- Provenance preserves the path from a flagged SI value to a hashed file, sheet, physical row and source column.\n- Spatial validity and CRS coverage constrain which geographic checks are defensible; missing CRS must remain visible.\n'
     (out/'results.md').write_text(markdown,encoding='utf8')
     from .explorer import export_explorer
+    # Release report-only frames before staging the interactive evidence export.
+    del obs, findings, spatial, inventory, plants, aggregates
     export_explorer(root,ds,sanitize(summary))
     return sanitize(summary)

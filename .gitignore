@@ -14,3 +14,5 @@ data/external/
 reports/data_quality_report.html
 data/benchmark/
 data/lineage/
+published/
+imports/

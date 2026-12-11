@@ -222,3 +222,82 @@ heights and the 1,437-plant baseline. This does not establish that every growth
 calculation or every subsequent survival summary is correct. The existing
 benchmark and lineage graph must be rebuilt after canonical data change before
 using them against this expanded corpus.
+
+
+## Docker Compose hosting
+
+The default Compose service is a static Nginx web server. The Python pipeline is
+an explicit one-off tool; web startup never downloads data or rebuilds a report.
+Both use separate images, and only published reports are mounted into Nginx.
+Run from the repository root with Docker Compose v2:
+
+```sh
+docker compose build
+# With an existing local canonical build:
+docker compose run --rm pipeline report
+docker compose run --rm pipeline publish --destination /publish
+docker compose up -d web
+```
+
+If Docker cannot traverse a restricted Windows cache directory even with the
+build ignore rules, use `python scripts/build_containers.py` instead of
+`docker compose build`; it builds the same image tags from a minimal temporary
+context.
+
+Open http://127.0.0.1:8080/. For a fresh checkout, first acquire/import the source
+files, then run `inventory`, `build`, and `validate` through the pipeline service
+before `report`. For example, put the six Dryad deposit files in
+`imports/dryad/` and run:
+
+```sh
+docker compose run --rm pipeline import-dryad --source /imports/dryad
+docker compose run --rm pipeline download
+docker compose run --rm pipeline inventory
+docker compose run --rm pipeline build
+docker compose run --rm pipeline validate
+docker compose run --rm pipeline report
+docker compose run --rm pipeline publish --destination /publish
+```
+
+NPS acquisition needs network access. Cached `inventory`, `build`, `validate`,
+and `report` are offline commands. `download` does not acquire the Dryad deposit;
+its local import remains explicit. Keep backups of raw artifacts and manifests.
+The Linux pipeline image installs the dependency lock on Python 3.12. Its bind
+mounts persist `data/` and `reports/`, use `configs/` and `imports/` read-only,
+and publish to `published/`. No source data or local credentials are baked into
+either image. Rebuild the pipeline image after changing package code.
+
+`WEB_PORT` changes port 8080; `WEB_BIND` defaults to 127.0.0.1. For a hosted
+reverse proxy, put the service on the proxy's Docker network, or explicitly set
+`WEB_BIND=0.0.0.0` to expose the selected port. Configure your existing proxy for
+TLS and forward to this web service. These files do not configure a domain or TLS.
+
+Each publication copies a completed report into an immutable release directory
+and atomically replaces the small entry page. In-flight readers keep using their
+release's assets. JSON, JavaScript, CSS and HTML have precompressed gzip versions;
+Nginx serves gzip to clients that accept it, with immutable caching for release
+URLs and no-store on the entry page. A failed publication leaves the previous
+entry page intact. Old releases remain available; remove them only after deciding
+that old links and browser sessions no longer need them. Disk use grows per
+publication. `published/` and `imports/` are deliberately ignored by Git.
+
+Report generation and publication share `reports/.export.lock`; a failed report
+leaves `reports/.incomplete` and cannot be published until a successful rerun.
+If a process is killed, check that no report/publish process remains before
+manually removing its stale lock. Do not mutate canonical inputs during a report
+build. Run graph generation separately when required:
+
+```sh
+docker compose run --rm pipeline lineage build
+```
+
+The evidence exporter stages records in temporary SQLite storage and writes
+one graph at a time. Repeated organism source rows are shared; the browser loads
+source-column profiles only when opened, bounds evidence caches, and reuses
+filtered scopes across tab changes. The main observation/finding index still
+loads into browser memory; gzip reduces transfer size, not decoded memory. An API
+with paginated queries remains a separate future option for larger corpora.
+
+To publish without Docker, use `saguarodata publish --destination PATH` after a
+successful report. For local Python HTTP serving, uncompressed JSON remains
+available alongside gzip files.
