@@ -180,3 +180,45 @@ tests/                   offline unit/integration tests with synthetic acquisiti
 ```
 
 Full file listing: [repository tree](reports/repository_tree.txt). Software is MIT licensed; upstream data/reports retain their own rights. Cite both the software and the NPS sources used in your build.
+
+
+## Dryad annual Section 17 study
+
+Import the six files of the Orum, Ferguson & Mihail deposit (Dryad DOI
+[10.5061/dryad.t8vg3](https://datadryad.org/dataset/doi:10.5061/dryad.t8vg3),
+20170729 version, CC0) from a local directory:
+
+```powershell
+python -m saguarodata.cli import-dryad --source "E:\code2\saguaro_data_75years\doi_10_5061_dryad_t8vg3__v20170729"
+python -m saguarodata.cli inventory
+python -m saguarodata.cli build
+python -m saguarodata.cli validate
+python -m saguarodata.cli report
+```
+
+Raw files and all three READMEs are copied with SHA-256 provenance. The program
+`orum_section17_annual` has study-scoped SAGUAROID identities. Measurements are
+unpivoted only for populated source years, not expanded into an annual status
+panel. Inches and feet convert to meters; negative codes and ambiguous zeros
+never become continuous heights. Class values remain source classes, without
+midpoint conversion. YRDEAD supports death status in that year and the -9999
+sentinel supports alive status at study end only; it does not manufacture annual
+observations. Demographic fields, both estimated germination-year models, nurse
+plants and original causes remain in `dryad_demographics` with source-row lineage.
+Three YRDEAD=-9 records and the missing-plot record remain review records there,
+excluded from canonical measurements. No missing plot is silently inferred.
+
+`dryad_growth_reference` and `dryad_survivorship_reference` retain the two derived
+products separately; their rows are not additional field observations. Growth
+includes interpolation across missing 1982, and survival percentages are stored
+as original fractions. `plot_relationships` links exact grid labels B2, B7, C7,
+F2, F3 and F5 to Section 17 while preserving separate program identities. These
+sampling frames overlap: do not sum population totals or infer cross-program
+individual identity. Plot geometry is not copied into individual coordinates.
+
+Run `python scripts/audit_dryad.py --source PATH` to reproduce the height and
+baseline-summary reconciliation. The audit currently reconciles all 9,300 growth
+heights and the 1,437-plant baseline. This does not establish that every growth
+calculation or every subsequent survival summary is correct. The existing
+benchmark and lineage graph must be rebuilt after canonical data change before
+using them against this expanded corpus.

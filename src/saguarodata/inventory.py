@@ -33,7 +33,9 @@ def inventory(root='.'):
             raise ValueError(f'Raw integrity failure: {path}')
         suffix = path.suffix.lower()
         tables = []
-        if suffix in ('.xlsx', '.xls'):
+        if suffix == '.csv':
+            tables = [('csv', 1, pd.read_csv(path, dtype=str, keep_default_na=False))]
+        elif suffix in ('.xlsx', '.xls'):
             tables = list(read_sheets(path))
         elif suffix == '.zip':
             for shp in extract_archive(path, root / 'data/interim/spatial' / entry['sha256']):

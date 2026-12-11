@@ -767,3 +767,6 @@ Counts describe parsed sheet rows, including any source summaries or blank forma
 | boundaries | SaguaroMonitoring_PlotCorner_Boundary.zip | SaguaroMonitoring_PlotCorner_Boundary/saguaro_plot_centroids.shp | None | 249 | 23 |
 | boundaries | SaguaroMonitoring_PlotCorner_Boundary.zip | SaguaroMonitoring_PlotCorner_Boundary/saguaro_plot_corners.shp | None | 1194 | 19 |
 | boundaries | SaguaroMonitoring_PlotCorner_Boundary.zip | SaguaroMonitoring_PlotCorner_Boundary/Saguaro_Plots___TypeAnno.shp | None | 303 | 25 |
+| orum_section17_annual | HeightClasses1942Survivorship+csv.csv | csv | 1 | 76 | 11 |
+| orum_section17_annual | SaguaroCensusData+csv.csv | csv | 1 | 2352 | 86 |
+| orum_section17_annual | SaguaroYearHeightGrowth+csv.csv | csv | 1 | 9300 | 4 |
